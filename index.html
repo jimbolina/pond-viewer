@@ -225,7 +225,7 @@ details[open] > summary:after {
 }
 main {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) clamp(325px, 27vw, 380px);
+
   min-height: 0;
 }
 #frame {
@@ -363,19 +363,6 @@ main {
 .editing #scale {
   display: none;
 }
-aside {
-  padding: 24px;
-  overflow: auto;
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  border-left: 1px solid var(--rule);
-}
-aside > footer {
-  margin-top: auto;
-  border-top: 1px solid var(--rule);
-  padding-top: 16px;
-}
 footer,
 small {
   color: var(--muted);
@@ -474,21 +461,6 @@ input[type="range"] {
   color: #105749;
   display: block;
 }
-#results details {
-  border-top: 1px solid var(--rule);
-  font-size: 13px;
-}
-#results summary {
-  padding: 13px 0;
-  justify-content: space-between;
-  font-size: 14px;
-}
-#results details p {
-  margin: 10px 0 14px;
-}
-#results svg {
-  width: 100%;
-}
 #helpDialog {
   width: min(520px, 94vw);
   border: none;
@@ -510,9 +482,6 @@ input[type="range"] {
   #guide {
     display: none;
   }
-  aside {
-    padding: 18px;
-  }
 }
 @media (max-width: 780px) {
   header {
@@ -526,7 +495,6 @@ input[type="range"] {
   nav svg,
   #help,
   #scale,
-  aside > footer,
   .illustration {
     display: none;
   }
@@ -541,15 +509,7 @@ input[type="range"] {
     top: 50px;
     right: 9px;
   }
-  main {
-    grid-template-columns: 100%;
-    grid-template-rows: 57% 43%;
-  }
-  aside {
-    padding: 15px 18px;
-    border-left: 0;
-    border-top: 1px solid var(--rule);
-  }
+
   #mapbar {
     top: 9px;
     left: 9px;
@@ -600,10 +560,6 @@ input[type="range"] {
   }
 }
 @media (max-height: 510px) and (orientation: landscape) {
-  main {
-    grid-template-columns: 1fr 298px;
-    grid-template-rows: 100%;
-  }
   #mapMenu .popover {
     max-height: calc(100dvh - 128px);
   }
@@ -914,10 +870,6 @@ body:has(#walkDialog[open]) {
   margin-top: 9px;
   font-size: 13px;
 }
-#results #fitReport {
-  border: 0;
-  margin: -10px 0 8px;
-}
 #fitInfo {
   font-size: 12px;
   line-height: 1.45;
@@ -943,7 +895,7 @@ body:has(#walkDialog[open]) {
 #fitInfo details {
   margin-bottom: 12px;
 }
-#results #fitInfo summary {
+#fitInfo summary {
   font-size: 12px;
 }
 #fitInfo ul {
@@ -951,6 +903,586 @@ body:has(#walkDialog[open]) {
 }
 #fitInfo li {
   margin-bottom: 6px;
+}
+
+#workspace {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr) var(--tray, 26%);
+  overflow: hidden;
+}
+#tray {
+  grid-template-columns: minmax(0, 1fr);
+  min-width: 0;
+  min-height: 0;
+  background: var(--paper);
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  overflow: hidden;
+}
+#trayHeader {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  position: relative;
+  padding: 9px 22px 0;
+  border-bottom: 1px solid var(--rule);
+  box-shadow: 0 -2px 10px #0a382210;
+}
+#grip {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 14px;
+  cursor: ns-resize;
+  touch-action: none;
+  display: grid;
+  place-items: center;
+}
+#grip:after {
+  content: "";
+  height: 4px;
+  width: 64px;
+  border-radius: 8px;
+  background: #c9d8d1;
+}
+#grip:hover:after,
+#grip:focus:after {
+  background: var(--pine);
+}
+#tabs {
+  display: flex;
+  gap: 16px;
+  overflow: auto;
+  scrollbar-width: none;
+}
+#tabs button {
+  background: none;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  border-radius: 0;
+  padding: 11px 7px 9px;
+  color: var(--muted);
+}
+#tabs button[aria-selected="true"] {
+  color: var(--pine);
+  border-color: var(--pine);
+  font-weight: 700;
+}
+#tabs button:not(:disabled):hover {
+  background: #eaf2eb;
+}
+#resizeControls {
+  margin-left: auto;
+  gap: 4px;
+}
+#resizeControls button {
+  padding: 5px 7px;
+}
+#panes {
+  overflow: auto;
+  padding: 0 26px;
+  overscroll-behavior: contain;
+}
+.compact #panes {
+  overflow: hidden;
+}
+#panes section {
+  padding: 16px 0;
+  max-width: 1580px;
+  margin: auto;
+}
+#welcome,
+.startActions,
+#editing,
+#design,
+#earthwork,
+#drainPage,
+#searchForm {
+  display: grid;
+  align-items: center;
+  gap: 20px;
+}
+#welcome {
+  grid-template-columns: 170px minmax(210px, 1fr) auto;
+  max-width: 1300px;
+  margin: auto;
+}
+#welcome .illustration {
+  width: 100%;
+  margin: 0;
+}
+#panes h1,
+#panes h2 {
+  font:
+    normal 26px/1.12 Georgia,
+    serif;
+  letter-spacing: -0.4px;
+  margin: 3px 0 7px;
+}
+#welcome p {
+  max-width: 485px;
+  margin: 0;
+}
+.startActions {
+  grid-template-columns: repeat(3, auto);
+  gap: 9px;
+}
+.startActions button {
+  margin: 0;
+  padding: 12px 14px;
+  font-size: 13px;
+}
+#editing {
+  grid-template-columns: auto 1fr minmax(270px, 40%);
+}
+#editing .tag {
+  display: none;
+}
+#editing .stats {
+  margin: 0;
+}
+#design {
+  grid-template-columns: 0.85fr 1.02fr 1.05fr 1.2fr;
+  align-items: start;
+  gap: 8px 24px;
+}
+#customSettings {
+  display: contents;
+}
+#design .row {
+  margin: 0 0 7px;
+}
+#ringRow {
+  flex-wrap: wrap;
+}
+#identity strong {
+  font-size: 12px;
+}
+#results {
+  margin: 0;
+  border: 0;
+  padding: 0;
+}
+#results #levelTest .row {
+  margin: 7px 0 0;
+}
+#bankOptionMain,
+#fitOption {
+  font-size: 12px;
+  margin-top: 5px;
+}
+#review,
+#status {
+  grid-column: 1/-1;
+}
+#status,
+#boundary {
+  margin: 0;
+  padding: 6px 10px;
+}
+#fitReport summary {
+  padding: 6px 0;
+}
+#fitInfo {
+  max-width: 790px;
+  padding-bottom: 15px;
+}
+#earthwork,
+#drainPage {
+  grid-template-columns: 2fr 1fr;
+  align-items: start;
+}
+#metrics,
+#cutMetrics {
+  grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+  margin: 0;
+}
+#waterNotes,
+#balance {
+  margin-top: 9px;
+  font-size: 13px;
+}
+#sections {
+  max-width: 1200px;
+  margin: auto;
+}
+#sections svg {
+  display: block;
+  width: 100%;
+}
+#slicePanel {
+  display: grid;
+  align-items: center;
+  grid-template-columns: auto 1fr auto;
+  gap: 6px 18px;
+}
+.profilePlot {
+  grid-row: 2;
+  grid-column: 1/-1;
+  overflow-x: auto;
+}
+.profilePlot svg {
+  min-width: 650px;
+  max-width: 1120px;
+  margin: auto;
+}
+#existing {
+  max-width: 660px;
+}
+#damSection {
+  margin-top: 14px;
+}
+#mapSummary {
+  position: absolute;
+  pointer-events: none;
+  right: 16px;
+  bottom: 18px;
+  background: #0f2d27eb;
+  color: white;
+  border-radius: 10px;
+  padding: 9px 14px;
+  font-size: 13px;
+  display: flex;
+  gap: 15px;
+  font-variant-numeric: tabular-nums;
+}
+#mapSummary small {
+  display: block;
+  color: #cfdfd8;
+  font-size: 10px;
+}
+#frame:has(#mapSummary:not([hidden])) #guide,
+.picking #mapSummary {
+  display: none;
+}
+#mapMenu .popover {
+  max-height: min(68dvh, calc(100dvh - var(--tray) - 155px));
+}
+#searchMarker {
+  position: absolute;
+  width: 32px;
+  height: 42px;
+  transform: translate(-50%, -95%);
+  pointer-events: none;
+  filter: drop-shadow(0 2px 3px #142e2980);
+}
+#frame.placing canvas {
+  cursor: crosshair;
+}
+#searchForm {
+  grid-template-columns: 1fr 1.4fr minmax(230px, 1fr);
+  align-items: start;
+}
+.findFields {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 10px;
+}
+.findFields label {
+  display: grid;
+  gap: 4px;
+}
+.findFields label:last-child {
+  grid-column: span 2;
+}
+#limits {
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  padding: 0 7px;
+}
+#limits label {
+  margin: 6px;
+  font-size: 13px;
+  justify-content: space-between;
+}
+#limits label:first-of-type {
+  justify-content: start;
+}
+#limits small {
+  display: block;
+  margin: 10px 6px;
+}
+#progress {
+  width: 100%;
+  height: 8px;
+}
+#choices {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(218px, 1fr));
+  gap: 10px;
+  margin: 12px 0;
+}
+#choices button {
+  white-space: normal;
+  text-align: left;
+  display: block;
+  padding: 13px;
+  font-weight: 450;
+}
+#choices button[aria-pressed="true"] {
+  color: var(--ink);
+  border-color: var(--pine);
+  box-shadow: inset 0 0 0 1px var(--pine);
+  background: #edf5ed;
+}
+#choices b {
+  display: block;
+  font-size: 14px;
+}
+#choices span {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 4px;
+}
+#choices strong {
+  font-weight: 600;
+  text-align: right;
+}
+#choices em {
+  color: #8e4316;
+  font-style: normal;
+  display: block;
+  margin-top: 6px;
+}
+#reasons {
+  font-size: 13px;
+}
+#reasons summary {
+  padding-left: 0;
+}
+@media (max-width: 1040px) {
+  #welcome {
+    grid-template-columns: 1fr auto;
+  }
+  #welcome .illustration {
+    display: none;
+  }
+  #design {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .startActions {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .startActions button:last-child {
+    grid-column: 1/-1;
+  }
+  #panes {
+    padding: 0 16px;
+  }
+  #mapSummary {
+    font-size: 12px;
+    gap: 10px;
+  }
+}
+@media (max-width: 780px) {
+  #trayHeader {
+    padding: 11px 7px 0;
+    gap: 6px;
+  }
+  #tabs {
+    gap: 6px;
+  }
+  #tabs button {
+    font-size: 12px;
+    padding: 10px 4px;
+  }
+  #panes section {
+    padding: 12px 0;
+  }
+  #welcome,
+  #editing,
+  #design,
+  #earthwork,
+  #drainPage,
+  #searchForm {
+    grid-template-columns: 1fr;
+    gap: 13px;
+  }
+  #panes h1,
+  #panes h2 {
+    font-size: 22px;
+  }
+  #panes p {
+    font-size: 13px;
+  }
+  #identity {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+  }
+  #identity .tag {
+    display: none;
+  }
+  .startActions button {
+    padding: 10px 6px;
+    margin: 0;
+  }
+  #slicePanel {
+    grid-template-columns: auto auto;
+    gap: 6px;
+  }
+  #slice {
+    grid-row: 2;
+    grid-column: 1/-1;
+  }
+  #slicePanel .profilePlot {
+    grid-row: 3;
+  }
+  #peakRow {
+    font-size: 12px;
+    text-align: right;
+  }
+  #choices {
+    grid-template-columns: 1fr;
+  }
+  #searchCount {
+    font-size: 12px;
+  }
+  #mapSummary {
+    right: 50%;
+    transform: translateX(50%);
+    white-space: nowrap;
+    bottom: 66px;
+    padding: 5px 10px;
+  }
+  #mapSummary small {
+    display: inline;
+    margin-right: 3px;
+  }
+  #readings {
+    max-height: calc(100% - 125px);
+    overflow: auto;
+  }
+}
+@media (max-height: 520px) {
+  #mapSummary {
+    display: none;
+  }
+}
+#trayHeader,
+#panes,
+#panes section {
+  min-width: 0;
+}
+#frame {
+  min-height: 0;
+}
+@media (max-width: 520px) {
+  #tabs {
+    gap: 3px;
+  }
+  #tabs button {
+    font-size: 11px;
+  }
+  #resizeControls button {
+    padding: 5px;
+  }
+  .startActions button {
+    font-size: 12px;
+  }
+}
+#readings {
+  pointer-events: none;
+  font-size: 12px;
+  padding: 7px 10px;
+  bottom: 75px;
+}
+#readings button {
+  pointer-events: auto;
+  padding: 5px 9px;
+}
+#readings .group {
+  margin-top: 2px;
+}
+#toolHint {
+  font-size: 12px;
+}
+@media (max-width: 780px) {
+  #zoom button {
+    width: 30px;
+  }
+  #readings {
+    bottom: 62px;
+  }
+  #readings:has(#values:not(:empty)) {
+    pointer-events: auto;
+  }
+  #sectionsTab span,
+  #findTab span {
+    display: none;
+  }
+  #sectionsTab:after {
+    content: "Sections";
+  }
+  #findTab:after {
+    content: "Options";
+  }
+}
+@media (max-width: 375px) {
+  #tabs button {
+    font-size: 10px;
+    padding-inline: 2px;
+  }
+}
+@media (min-width: 781px) {
+  #design {
+    gap: 6px 16px;
+  }
+  #results #levelTest .row {
+    margin: 3px 0 0;
+  }
+  #results input[type="range"] {
+    margin: 3px 0;
+  }
+  #bankOptionMain {
+    margin: 0;
+  }
+  #review {
+    display: flex;
+    align-items: start;
+    flex-wrap: wrap;
+    gap: 6px 18px;
+  }
+  #fitReport summary {
+    white-space: nowrap;
+  }
+}
+#sectionReadout {
+  grid-column: 1/-1;
+  font-variant-numeric: tabular-nums;
+  font-size: 13px;
+  font-weight: 550;
+  white-space: pre-wrap;
+  text-align: center;
+  background: #ecf2ec;
+  padding: 6px;
+  border-radius: 6px;
+}
+#sliceChart {
+  cursor: crosshair;
+}
+#slicePanel {
+  margin-bottom: 6px;
+}
+#sections svg:focus-visible {
+  outline: 2px solid var(--pine);
+  outline-offset: -2px;
+}
+#trayHeader {
+  background: var(--paper);
+}
+
+#fileMenu[inert],
+#examples[inert] {
+  opacity: 0.45;
+}
+#trayHeader button:focus-visible,
+#grip:focus-visible {
+  outline: 2px solid var(--pine);
+  outline-offset: -2px;
 }
 </style>
 <svg hidden xmlns="http://www.w3.org/2000/svg">
@@ -977,7 +1509,7 @@ body:has(#walkDialog[open]) {
 <button id="help" aria-label="Planning guide">?</button>
 </nav>
 </header>
-<main>
+<main id="workspace">
 <div id="frame">
 <canvas id="view" aria-label="Site terrain and pond design"></canvas>
 <svg id="draftMarks" aria-hidden="true"></svg><svg id="marks" aria-hidden="true"></svg>
@@ -1000,6 +1532,8 @@ body:has(#walkDialog[open]) {
 </div></details>
 </div>
 <div id="zoom" class="float"><button id="reset" aria-label="Reset camera" title="Reset camera"><svg viewBox="0 0 28 28"><text x="14" y="8" fill="currentColor" text-anchor="middle" stroke="none" font-size="10">N</text><path d="m14 11 6 14-6-3-6 3z" fill="#18564b"/></svg></button><button id="plus" aria-label="Zoom in">+</button><button id="minus" aria-label="Zoom out">−</button></div>
+<div id="mapSummary" hidden></div>
+<svg id="searchMarker" viewBox="0 0 32 42" hidden aria-hidden="true"><path d="M16 40Q2 24 2 16a14 14 0 1 1 28 0Q30 24 16 40" fill="#ffba49" stroke="#142e29" stroke-width="2"/><circle cx="16" cy="16" r="5" fill="#173a33"/></svg>
 <div id="scale"></div>
 <div id="hoverHeight" hidden></div>
 <div id="guide"></div>
@@ -1044,7 +1578,20 @@ body:has(#walkDialog[open]) {
 <button id="draftClose" class="primary">Done</button>
 </div></div>
 </div>
-<aside>
+<aside id="tray" aria-label="Pond planning controls">
+<div id="trayHeader">
+<div id="grip" role="separator" tabindex="0" aria-orientation="horizontal" aria-label="Resize planning panel" title="Drag to resize or use the arrow keys"></div>
+<div id="tabs" role="tablist" aria-label="Pond planning">
+<button role="tab" id="designTab" aria-controls="designPage" aria-selected="true">Design</button>
+<button role="tab" id="earthTab" aria-controls="earthPage">Earthwork</button>
+<button role="tab" id="sectionsTab" aria-controls="sectionsPage" aria-label="Cross sections"><span>Cross sections</span></button>
+<button role="tab" id="drainTab" aria-controls="drainPage">Drainage</button>
+<button role="tab" id="findTab" aria-controls="findPage" aria-label="Alternatives"><span>Alternatives</span></button>
+</div>
+<div class="group" id="resizeControls"><button id="expand" aria-label="Expand panel" title="Expand panel"><svg viewBox="0 0 24 24"><path d="m5 15 7-7 7 7"/></svg></button><button id="collapse" aria-label="Collapse panel" title="Collapse panel"><svg viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></svg></button></div>
+</div>
+<div id="panes">
+<section id="designPage" role="tabpanel" aria-labelledby="designTab">
 <div id="welcome">
 <svg viewBox="0 0 300 142" class="illustration" aria-hidden="true">
 <rect width="300" height="142" rx="14" fill="#ecf2e8"/>
@@ -1055,47 +1602,74 @@ body:has(#walkDialog[open]) {
 </g>
 <path d="M78 76Q91 45 140 45T211 70Q216 96 173 99T115 112Q76 113 78 76" fill="#a4d6c9" stroke="#247666" stroke-dasharray="5 4" stroke-width="2"/>
 <g fill="white" stroke="#17584e" stroke-width="2"><circle cx="78" cy="76" r="4"/><circle cx="140" cy="45" r="4"/><circle cx="211" cy="70" r="4"/><circle cx="115" cy="112" r="4"/><path d="M167 95l3-13 46-46q3-3 7 1l5 5q3 3 0 6l-46 46-15 1zM170 82l12 12m25-48 12 12m-7-17 12 12"/></g></svg>
-<h1>Plan your pond</h1>
-<p>Draw a shoreline to test water levels and grade the banks. Add a dam across low ground if needed.</p>
+<div><h1>Plan your pond</h1>
+<p>Draw a shoreline to test water levels and grade the banks. Add a dam across low ground if needed.</p></div><div class="startActions">
 <button id="draftOpen" class="primary wide"><svg><use href="#shape"/></svg>Draw shoreline</button>
-<button id="openDesign" class="wide"><svg><use href="#folder"/></svg>Open saved design</button>
+<button id="findStart" class="wide"><svg viewBox="0 0 24 24"><path d="M12 22S4 14 4 9a8 8 0 0 1 16 0c0 5-8 13-8 13Z"/><circle cx="12" cy="9" r="3"/></svg>Start from a pin</button>
+<button id="openDesign" class="wide"><svg><use href="#folder"/></svg>Open saved design</button></div>
 </div>
 <div id="editing" hidden><small class="tag">Drawing</small><h1 id="editTitle"></h1><p id="draftMessage"></p><div id="draftStats" class="stats"></div></div>
 <div id="design" hidden>
-<small id="variant" class="tag"></small>
+<div id="identity"><small id="variant" class="tag"></small>
 <h1 id="designTitle">Your pond</h1>
-<div id="customSettings">
-<div class="row"><button id="editRing"><svg><use href="#pen"/></svg>Edit shoreline</button><strong id="drawnArea"></strong></div>
-<div class="row"><label for="solveLevel">Full pool <small>ft NAVD88</small></label><div class="group"><button id="autoLevel" title="Find a level from the terrain">Auto</button><input type="number" step="0.1" required id="solveLevel"></div></div>
+<div class="row" id="ringRow"><button id="editRing"><svg><use href="#pen"/></svg>Edit shoreline</button><strong id="drawnArea"></strong></div>
+</div><div id="customSettings"><div id="elevation"><div class="row"><label for="solveLevel">Full pool <small>ft NAVD88</small></label><div class="group"><button id="autoLevel" title="Find a level from the terrain">Auto</button><input type="number" step="0.1" required id="solveLevel"></div></div>
 <input type="range" step="0.1" id="fullPool" aria-label="Full pool elevation in feet">
 <div id="rangeLabels"><span id="poolMin"></span><b id="crestLabel"></b><span id="poolMax"></span></div>
-<div class="row"><b>Dam</b><button id="editDam" class="link">Edit line</button></div>
+</div><div id="damControls"><div class="row"><b>Dam</b><button id="editDam" class="link">Edit line</button></div>
 <div class="group segments"><button id="noDam">None</button><button id="straight">Straight</button><button id="curved">Draw curve</button></div>
 <label id="fitOption"><input type="checkbox" id="fitDam" checked>Fit guide to terrain</label>
-<button class="primary wide" id="runSolve">Calculate pond</button>
+<button class="primary wide" id="runSolve">Calculate pond</button></div>
 </div>
 <div id="exampleSettings" hidden><button id="resumeDesign" class="wide">Return to my pond</button><label id="levelRow">Water elevation <b id="elev"></b><input type="range" id="level" min="0" step="1"></label></div>
 <div id="status" role="status" hidden></div>
 <div id="results" hidden>
-<details id="fitReport"><summary id="fitTitle">Level comparison</summary><div id="fitInfo"></div></details>
 <div id="layers" class="group segments"><button id="water">Water</button><button id="bed">Bottom</button><button id="dig">Excavation</button></div>
 <div id="depthKey" hidden></div>
 <div id="levelTest"><div class="row"><label for="drop">Drawdown</label><b id="waterLabel"></b></div>
 <input type="range" min="0" max="2" step=".5" value="0" id="drop"></div>
 <label id="bankOptionMain"><input type="checkbox" id="banks">Grade banks at 3H to 1V</label>
-<p id="boundary" hidden></p>
+</div>
+<div id="review"><p id="boundary" hidden></p><details id="fitReport"><summary id="fitTitle">Level comparison</summary><div id="fitInfo"></div></details></div>
+</div></section>
+<section id="drainPage" role="tabpanel" aria-labelledby="drainTab" hidden>
 <div id="metrics" class="stats"></div>
-<details id="earthwork"><summary>Earthwork</summary><div id="cutMetrics" class="stats"></div><div id="damPanel"><div class="row"><label for="usable">Usable share</label><b id="usableLabel"></b></div><input type="range" min="0" max="100" step="5" value="50" id="usable"><p id="balance"></p></div></details>
-<details id="sections"><summary>Cross sections</summary><div id="slicePanel"><label><input type="checkbox" id="section">Show section on map</label><input type="range" id="slice" step="1" aria-label="West to east section"><svg id="sliceChart" viewBox="0 0 600 124"></svg><small id="peakRow"></small></div>
-<div id="damSection"><b>Dam section</b><svg id="damChart" viewBox="0 0 600 145"></svg></div>
+<div><button id="showDrain">Show drainage area</button><p id="waterNotes"></p></div></section>
+<section id="earthPage" role="tabpanel" aria-labelledby="earthTab" hidden><div id="earthwork"><div id="cutMetrics" class="stats"></div><div id="damPanel"><div class="row"><label for="usable">Usable share</label><b id="usableLabel"></b></div><input type="range" min="0" max="100" step="5" value="50" id="usable"><p id="balance"></p></div></div></section>
+<section id="sectionsPage" role="tabpanel" aria-labelledby="sectionsTab" hidden><div id="sections"><div id="slicePanel"><label><input type="checkbox" id="section">Show section on map</label><input type="range" id="slice" step="1" aria-label="West to east section"><div class="profilePlot"><svg id="sliceChart" role="slider" tabindex="0" aria-label="Sample along the cross section" aria-valuemin="0" viewBox="0 0 600 124"></svg></div><b id="peakRow"></b><output id="sectionReadout"></output></div>
+<div id="damSection"><b>Dam section</b><div class="profilePlot"><svg id="damChart" viewBox="0 0 600 145"></svg></div></div>
 <div id="existing"><svg id="profile" viewBox="0 0 310 118"></svg></div>
-<small>Brown dashes show original ground. Vertical scale exaggerated.</small></details>
-<details><summary>Water &amp; drainage</summary><p id="waterNotes"></p></details>
-</div></div>
-<footer><b>Concept study</b> · Verify in the field</footer>
+<small>Brown dashes show original ground. Vertical scale exaggerated. Elevations in feet NAVD88.</small></div></section>
+<section id="findPage" role="tabpanel" aria-labelledby="findTab" hidden>
+<form id="searchForm">
+<div><h2>Find a pond</h2><p id="pinHint">Tap the map at the pond center. Drag the pin to adjust.</p><button type="button" class="link" id="centerPin">Use map center</button></div>
+<div class="findFields">
+<label>Target acres<input id="targetArea" type="number" step="0.01" min="0.05" max="1" value="0.50" required></label>
+<label>Dam<select id="damMode"><option value="either">Either</option><option value="dam">Required</option><option value="dig">None</option></select></label>
+<label>Prefer<select id="priority"><option value="cut">Least excavation</option><option value="area">Closest size</option><option value="depth">Deep water</option><option value="land">More drainage</option><option value="footprint">Less disturbance</option></select></label>
+</div>
+<div><details id="limits"><summary>Limits &amp; soil assumptions</summary>
+<label><input type="checkbox" id="within">Stay inside mapped parcels</label>
+<label>Area tolerance ± %<input id="tol" type="number" min="0" max="100" placeholder="Any"></label>
+<label>Max cut yd³<input id="maxCut" type="number" min="0" placeholder="Any"></label>
+<label>Min refuge %<input id="minRefuge" type="number" min="0" max="100" placeholder="Any"></label>
+<label>Min drainage land ac<input id="minLand" type="number" min="0" step="0.01" placeholder="Any"></label>
+<label>Usable soil %<input id="share" type="number" min="0" max="100" step="5" value="50" required></label>
+<small>Refuge is connected water at least 8 ft deep after a 2 ft drop. Drainage uses the smallest contributing land estimate, excluding water.</small></details>
+<button class="primary wide" id="findRun" disabled>Find alternatives</button></div>
+</form>
+<div id="searchProgress" hidden><div class="row"><b role="status" id="progressText"></b><button id="stopSearch">Cancel search</button></div><progress id="progress"></progress></div>
+<div id="searchResults" hidden>
+<div class="row"><div class="group"><button id="changeSearch">Change search</button><b id="searchCount"></b></div><button class="primary" id="useChoice">Use this pond</button></div>
+<div id="choices"></div>
+<details id="reasons"><summary>How these options were selected</summary><p id="ranking"></p><ul id="skipped"></ul></details>
+</div>
+</section>
+</div>
 </aside>
 </main>
 <dialog id="helpDialog"><div class="row"><h2>Planning guide</h2><button id="dismiss">Close</button></div>
+<p>Choose Alternatives to test ponds around a pin. Select a result to preview it, then Use this pond to edit or save. Drag the panel divider or use the arrows to resize.</p>
 <p>Tap to place shoreline points. Tap the first point to close. Drag any point to reshape, or tap an edge to add a point. Drag open ground to pan the plan or turn the 3D view. Scroll to zoom.</p>
 <p>Auto compares contained levels near the shoreline. Move Full pool to rebuild the basin and dam, or enter feet and choose Calculate pond. Drawdown only lowers the water in the existing design.</p>
 <p>Draw a guide across the low ground near the downhill edge. For a curve, drag a stroke or tap several points. The planner can extend each end up to 80 m, adjust the shoreline and cut a connection up to 25 m. Turn off Fit guide for exact ends. The model uses a 12 ft crest, 3H to 1V slopes and a test crest 2 ft above full pool. This does not establish safe freeboard.</p>
@@ -1461,15 +2035,15 @@ body:has(#walkDialog[open]) {
   // viewer/guide.ts
   function extendEnds(grid, path, crest) {
     const { w, h, z } = grid;
-    const ground = (p) => gridValue(grid, ...p, (i) => z[i]);
+    const ground2 = (p) => gridValue(grid, ...p, (i) => z[i]);
     const extensions = [];
     for (const name of ["first", "last"]) {
       const a = path[0], b = path[1];
       let p = a;
       const size = length(a, b);
-      let high = ground(a);
+      let high = ground2(a);
       if (!size) throw Error("Separate the end points of the dam guide.");
-      for (let d = 0.5; ground(p) < crest; d += 0.5) {
+      for (let d = 0.5; ground2(p) < crest; d += 0.5) {
         const next = mix(a, b, -d / size);
         if (d > 80 || next[0] < 0.5 || next[1] < 0.5 || next[0] > w - 0.5 || next[1] > h - 0.5) {
           throw Error(
@@ -1477,7 +2051,7 @@ body:has(#walkDialog[open]) {
           );
         }
         p = next;
-        high = Math.max(high, ground(p));
+        high = Math.max(high, ground2(p));
       }
       const extra = length(a, p);
       extensions.push(extra);
@@ -1773,7 +2347,7 @@ body:has(#walkDialog[open]) {
             "Extend the " + (j ? "last" : "first") + " end to higher ground. It is " + low.toFixed(1) + " ft below the test crest."
           );
       }
-    const mask = flood(grid, fill, seeds), ground = z.slice(), bodyCells = cells(mask);
+    const mask = flood(grid, fill, seeds), ground2 = z.slice(), bodyCells = cells(mask);
     if (!bodyCells.length)
       throw Error("There is no fill here. Place the dam across the low ground.");
     let volume = 0, peak = 0;
@@ -1781,12 +2355,12 @@ body:has(#walkDialog[open]) {
       const lift = face[i] - z[i];
       volume += lift * yd;
       peak = Math.max(peak, lift);
-      return ground[i] = face[i];
+      return ground2[i] = face[i];
     });
     const pass = guide ? fitPool(drawn, t, face, level) : drawn.slice();
     const retained = cells(pass);
     const clippedCells = ids.length - retained.length;
-    for (let i = 0; i < n; i++) if (ground[i] < level - 1e-6) pass[i] = 1;
+    for (let i = 0; i < n; i++) if (ground2[i] < level - 1e-6) pass[i] = 1;
     let pool = flood(grid, pass, [retained[0]]);
     if (!retained.every((i) => pool[i]))
       throw Error("The pool is split. Widen the narrow connection.");
@@ -2173,14 +2747,222 @@ body:has(#walkDialog[open]) {
     return { ...valid.find((r) => r.level === best.level), comparison };
   }
 
+  // viewer/search.ts
+  var tau = 2 * Math.PI;
+  function shift(p, a, d) {
+    return [p[0] + d * Math.cos(a), p[1] + d * Math.sin(a)];
+  }
+  function inside2(grid, [x, y]) {
+    return x >= 0.5 && x <= grid.w - 0.5 && y >= 0.5 && y <= grid.h - 0.5;
+  }
+  function ground(grid, p) {
+    return inside2(grid, p) ? gridValue(grid, ...p, (i) => grid.z[i]) : Infinity;
+  }
+  function downhill(grid, center, radius) {
+    let best = Infinity, heading = 0;
+    for (let i = 0; i < 32; i++) {
+      const a = tau * i / 32;
+      const value = [0.65, 1, 1.35].reduce(
+        (sum, f) => sum + ground(grid, shift(center, a, radius * f)),
+        0
+      );
+      if (value < best) {
+        best = value;
+        heading = a;
+      }
+    }
+    return heading;
+  }
+  function layouts(grid, { pin, target, mode }) {
+    const radius = Math.sqrt(target * squareMetresPerAcre / Math.PI);
+    const heading = downhill(grid, pin, radius);
+    const options = [];
+    function add(offset, stretch, angle, section, curve = false) {
+      const center = shift(pin, heading, radius * offset);
+      const direction = downhill(grid, center, radius);
+      const axis = direction + angle;
+      const size = radius * (section ? offset > 0.3 ? 0.94 : 1.02 : 1);
+      const points = Array.from({ length: 24 }, (_, i) => {
+        const a = tau * i / 24;
+        const along = shift(center, direction, size * stretch * Math.cos(a));
+        return shift(
+          along,
+          direction + Math.PI / 2,
+          size * Math.sin(a) / stretch
+        );
+      });
+      const heights = points.map((p) => ground(grid, p));
+      if (heights.every(Number.isFinite)) {
+        const mean = heights.reduce((s, h) => s + h, 0) / heights.length;
+        const factors = heights.map(
+          (z) => Math.max(-0.09, Math.min(0.09, (mean - z) * 0.013))
+        );
+        points.forEach((p, i) => {
+          const k = (factors[(i + 23) % 24] + 2 * factors[i] + factors[(i + 1) % 24]) / 4;
+          points[i] = [
+            p[0] + (p[0] - center[0]) * k,
+            p[1] + (p[1] - center[1]) * k
+          ];
+        });
+      }
+      const design = {
+        outline: { closed: true, points },
+        level: 0,
+        autoLevel: false,
+        guide: true
+      };
+      if (section) {
+        const station = shift(center, axis, size * stretch * section);
+        const end = (side2) => shift(station, axis + Math.PI / 2, side2 * radius * 0.85);
+        design.line = curve ? {
+          kind: "curve",
+          points: [end(-1), shift(station, axis, radius * 0.16), end(1)]
+        } : { kind: "straight", points: [end(-1), end(1)] };
+      }
+      options.push(design);
+    }
+    if (mode !== "dam") {
+      add(0, 1, 0);
+      add(0.35, 1.18, 0);
+      add(-0.35, 1.08, 0);
+      add(0.12, 0.83, 0);
+    }
+    if (mode !== "dig") {
+      add(0, 1.1, 0, 1.05);
+      add(0.38, 1.1, 0, 1.02);
+      add(0.55, 1.2, -0.26, 1.05);
+      add(0.22, 1, 0.26, 1.07);
+      add(0, 1.06, 0, 1, true);
+      add(0.42, 1.17, 0.12, 1, true);
+    }
+    return options;
+  }
+  function metrics(grid, r, usable) {
+    const { basin: b, custom } = r, dam = custom?.dam;
+    const affected = Array.from(
+      /* @__PURE__ */ new Set([...b.cells, ...b.trim, ...b.bank.cells, ...dam?.cells ?? []])
+    );
+    const cut = b.volume + b.bank.volume, available = Math.round(cut * usable / 100), need = dam?.borrow ?? 0;
+    const area = b.cells.length / squareMetresPerAcre;
+    const land = r.drainage.map(([a]) => Math.max(0, a - area));
+    return {
+      area,
+      cut,
+      available,
+      need,
+      fill: dam?.volume ?? 0,
+      land: Math.min(...land),
+      high: Math.max(...land),
+      refuge: r.deepCells * 100 / b.cells.length,
+      disturbance: affected.length / squareMetresPerAcre,
+      outside: conflicts(grid, affected).outside
+    };
+  }
+  function reject(s, q) {
+    if (q.within && s.outside) return "Work extends outside the mapped parcels.";
+    if (q.maxCut !== void 0 && s.cut > q.maxCut)
+      return "Cut with banks exceeds your limit.";
+    if (q.minRefuge !== void 0 && s.refuge < q.minRefuge)
+      return "Too little connected deep water after drawdown.";
+    if (q.minLand !== void 0 && s.land < q.minLand)
+      return "Contributing land falls below your minimum.";
+    if (q.tolerance !== void 0 && Math.abs(s.area - q.target) > q.tolerance * q.target / 100)
+      return "Area is outside your tolerance.";
+  }
+  function rank(a, b, q) {
+    const x = a.stats, y = b.stats;
+    const delta = (s) => Math.abs(s.area / q.target - 1);
+    const band = (s) => Math.floor(delta(s) / 0.15);
+    const score = (s) => ({
+      cut: s.cut,
+      depth: -s.refuge,
+      area: delta(s),
+      land: -s.land,
+      footprint: s.disturbance
+    })[q.priority];
+    return Number(!!x.outside) - Number(!!y.outside) || band(x) - band(y) || score(x) - score(y) || delta(x) - delta(y) || x.cut - y.cut;
+  }
+  function search(grid, request, progress) {
+    const { search: q } = request;
+    if (!inside2(grid, q.pin) || !Number.isFinite(q.target) || q.target <= 0)
+      throw Error("Choose a pin on the map and a positive area.");
+    const layoutsToTest = layouts(grid, q);
+    const winners = [];
+    const reasons = /* @__PURE__ */ new Map();
+    const skip = (message) => reasons.set(message, (reasons.get(message) ?? 0) + 1);
+    let tested = 0, passed = 0;
+    for (const [index, design] of layoutsToTest.entries()) {
+      progress?.({ done: index, total: layoutsToTest.length });
+      let best;
+      try {
+        const { low, q: percentile } = rim(grid, design.outline.points);
+        const levels = design.line ? [low, percentile(0.14), percentile(0.25), percentile(0.4)] : [low - 1, low, low + 0.5];
+        for (const level of new Set(
+          levels.map((v) => Math.floor(v * 10 + 1e-7) / 10)
+        )) {
+          const candidate = { ...design, level };
+          tested++;
+          try {
+            const result = solve(grid, {
+              ...candidate,
+              version: 1,
+              id: request.id,
+              region: request.region,
+              alignment: -1
+            });
+            const stats = metrics(grid, result, q.usable);
+            const reason = reject(stats, q);
+            if (reason) {
+              skip(reason);
+              continue;
+            }
+            passed++;
+            const option = { design: candidate, result, stats };
+            if (!best || rank(option, best, q) < 0) best = option;
+          } catch (e) {
+            skip(e instanceof Error ? e.message : "Could not fit this pond.");
+          }
+        }
+      } catch (e) {
+        tested++;
+        skip(e instanceof Error ? e.message : "Outside the terrain window.");
+      }
+      if (best) winners.push(best);
+    }
+    winners.sort((a, b) => rank(a, b, q));
+    const options = winners.slice(0, 4);
+    const other = winners.find(
+      (o) => !!o.design.line !== !!options[0].design.line
+    );
+    if (other && !options.includes(other)) options[options.length - 1] = other;
+    return {
+      options,
+      tested,
+      passed,
+      reasons: [...reasons].sort((a, b) => b[1] - a[1])
+    };
+  }
+
   // viewer/solve-worker.ts
   self.onmessage = async ({ data }) => {
-    const reply = { version: 1, id: data.id };
+    const envelope = { version: 1, id: data.id };
+    let reply;
     try {
       if (data.version !== 1) throw Error("Unsupported calculation version.");
-      reply.result = solve(await domain(data.region), data);
+      const grid = await domain(data.region);
+      if ("search" in data) {
+        const found = search(
+          grid,
+          data,
+          (progress) => self.postMessage({ ...envelope, progress })
+        );
+        reply = { ...envelope, found };
+      } else reply = { ...envelope, result: solve(grid, data) };
     } catch (error) {
-      reply.error = error instanceof Error ? error.message : "Unable to calculate this pond.";
+      reply = {
+        ...envelope,
+        error: error instanceof Error ? error.message : "Unable to calculate this pond."
+      };
     }
     self.postMessage(reply);
   };
@@ -3745,6 +4527,7 @@ void main(){
     svg += '<polyline points="' + path(b) + '" stroke="#365942" stroke-width="2.2" fill="none"/>';
     $("damChart").innerHTML = svg + '<text x="48" y="137">Downstream</text><text x="306" text-anchor="middle" y="137">220 ft across the fill</text><text x="568" text-anchor="end" y="137">Pond</text></g>';
   }
+  var station = 0.5;
   function drawSlice({ w: W, z }, scene) {
     const { stage, cut, fishDepth, dam, damGround, sliceBounds } = scene;
     if (!cut) return;
@@ -3789,7 +4572,46 @@ void main(){
       s += '<polyline points="' + path + '" stroke="#16483b" stroke-width="2.3" fill="none"/>';
     }
     s += '<polyline points="' + points2(cells2, ground) + '" stroke="#a06228" stroke-dasharray="5 3" stroke-width="1.6" fill="none"/>';
-    $("sliceChart").innerHTML = s + '<text x="598" text-anchor="end" y="17">ft</text></g>';
+    const chart = $("sliceChart");
+    chart.innerHTML = s + '<text x="598" text-anchor="end" y="17">ft</text></g><g id="probe" pointer-events="none"><path d="M0 6V116" stroke="#1b433d" stroke-width="1"/><circle id="probeDot" r="3" stroke="white" fill="#154c44"/></g>';
+    function read(index) {
+      const k = Math.max(0, Math.min(cells2.length - 1, Math.round(index)));
+      station = k / (cells2.length - 1);
+      const i = cells2[k];
+      $("probe").setAttribute("transform", "translate(" + X(i) + " 0)");
+      $("probeDot").setAttribute("cy", String(Y(bottom(i))));
+      const feet = (v) => v.toFixed(1) + " ft";
+      const delta = ground(i) - bottom(i);
+      const values = [
+        feet(k / 0.3048) + " from west",
+        "Ground " + feet(ground(i)),
+        "Proposed " + feet(bottom(i)),
+        (delta < 0 ? "Fill " : "Cut ") + feet(Math.abs(delta)),
+        "Water depth " + feet(fishDepth[i] ? Math.max(0, water - bottom(i)) : 0)
+      ];
+      $("sectionReadout").textContent = values.join("   ·   ");
+      chart.setAttribute("aria-valuenow", String(k));
+      chart.setAttribute("aria-valuetext", values.join(", "));
+    }
+    chart.setAttribute("aria-valuemax", String(cells2.length - 1));
+    chart.onpointermove = chart.onpointerdown = (e) => {
+      const box = chart.getBoundingClientRect();
+      const x = (e.clientX - box.left) * 600 / box.width;
+      read((x - 48) * (cells2.length - 1) / 520);
+    };
+    chart.onkeydown = (e) => {
+      if (["Home", "End", "ArrowLeft", "ArrowRight"].includes(e.key)) {
+        e.preventDefault();
+        read(
+          e.key === "Home" ? 0 : e.key === "End" ? cells2.length - 1 : station * (cells2.length - 1) + (e.key === "ArrowLeft" ? -1 : 1)
+        );
+        const dot = $("probeDot").getBoundingClientRect(), parent = chart.parentElement;
+        const bounds = parent.getBoundingClientRect();
+        if (dot.left < bounds.left || dot.right > bounds.right)
+          parent.scrollLeft += dot.left - bounds.left - bounds.width / 2;
+      }
+    };
+    read(station * (cells2.length - 1));
     $("peakRow").textContent = "Peak cut here " + Math.max(...cells2.map((i) => ground(i) - bottom(i))).toFixed(1) + " ft";
   }
   function profile({ site, stage }) {
@@ -3914,6 +4736,7 @@ void main(){
     $("boundary").textContent = alerts.join(" ");
     $("boundary").hidden = !alerts.length;
     const area = pool.cells.length / squareMetresPerAcre;
+    $("mapSummary").innerHTML = metric2("Area", (s?.area ?? area).toFixed(2) + " ac") + (s ? metric2("Max depth", s.deepest.toFixed(1) + " ft") : "") + (cut ? metric2("Cut", yards(materials(model2, bank, 0).cutVolume)) : "");
     $("metrics").innerHTML = metric2(
       drop ? "Water area" : "Full pool",
       (s?.area ?? area).toFixed(3) + " ac"
@@ -3936,6 +4759,355 @@ void main(){
     if (!cut) profile(model2);
     if (dam?.profile.length) damProfile(model2);
     if (fishing) drawSlice(grid2, model2);
+  }
+
+  // viewer/tray.ts
+  function tray(switchSearch2) {
+    const root = $("workspace"), grip = $("grip"), pages = $("panes");
+    const tabs = Array.from($("tabs").querySelectorAll("button"));
+    let active = $("designTab"), mode = "normal", fraction = 0.32;
+    function resize() {
+      const height = root.clientHeight, bar = $("trayHeader").offsetHeight;
+      const max = Math.max(bar, height - Math.min(202, height * 0.48));
+      const normal = Math.max(
+        height * 0.26,
+        innerWidth < 781 ? Math.min(288, height * 0.4) : 225
+      );
+      const big = Math.max(height * 0.52, normal + 85);
+      const value = Math.round(
+        Math.min(
+          max,
+          Math.max(
+            bar,
+            mode === "closed" ? bar : mode === "normal" ? normal : mode === "large" ? big : fraction * height
+          )
+        )
+      );
+      root.style.setProperty("--tray", value + "px");
+      grip.setAttribute(
+        "aria-valuemin",
+        String(Math.round(100 * bar / height))
+      );
+      grip.setAttribute(
+        "aria-valuemax",
+        String(Math.round(100 * max / height))
+      );
+      grip.setAttribute(
+        "aria-valuenow",
+        String(Math.round(100 * value / height))
+      );
+      $("expand").disabled = value >= Math.floor(max);
+      $("collapse").disabled = value <= bar;
+      pages.inert = value <= bar;
+      root.classList.toggle("compact", value <= bar);
+    }
+    function size(next) {
+      mode = next;
+      resize();
+    }
+    function change(direction) {
+      if (direction < 0) {
+        size(
+          mode === "large" || mode === "custom" && fraction > 0.41 ? "normal" : "closed"
+        );
+      } else if (mode === "closed") size("normal");
+      else if (mode === "normal" || mode === "custom" && fraction < 0.5)
+        size("large");
+      else {
+        fraction = 1;
+        size("custom");
+      }
+    }
+    $("expand").onclick = () => change(1);
+    $("collapse").onclick = () => change(-1);
+    let drag2;
+    grip.onpointerdown = (e) => {
+      if (!e.isPrimary || e.button !== 0) return;
+      drag2 = e.clientY - $("tray").getBoundingClientRect().top;
+      grip.setPointerCapture(e.pointerId);
+    };
+    grip.onpointermove = (e) => {
+      if (drag2 === void 0 || !e.isPrimary) return;
+      fraction = (root.getBoundingClientRect().bottom - e.clientY + drag2) / root.clientHeight;
+      size(
+        fraction * root.clientHeight <= $("trayHeader").offsetHeight + 8 ? "closed" : "custom"
+      );
+    };
+    grip.onlostpointercapture = () => {
+      drag2 = void 0;
+    };
+    grip.ondblclick = () => size("normal");
+    grip.onkeydown = (e) => {
+      if (["ArrowUp", "ArrowDown", "Home", "End"].includes(e.key)) {
+        e.preventDefault();
+        if (e.key === "Home" || e.key === "End")
+          size(e.key === "Home" ? "closed" : "large");
+        else change(e.key === "ArrowUp" ? 1 : -1);
+      }
+    };
+    function open(tab) {
+      if (tab.disabled) return;
+      const before = active;
+      active = tab;
+      for (const b of tabs) {
+        b.setAttribute("aria-selected", String(b === tab));
+        b.tabIndex = b === tab ? 0 : -1;
+        $(b.getAttribute("aria-controls")).hidden = b !== tab;
+      }
+      if (tab === $("sectionsTab") || tab === $("findTab")) size("large");
+      else if (mode === "closed" || mode === "large") size("normal");
+      pages.scrollTop = 0;
+      if (before !== tab && (before === $("findTab") || tab === $("findTab")))
+        switchSearch2(tab === $("findTab"));
+      tab.scrollIntoView({ block: "nearest", inline: "nearest" });
+    }
+    for (const b of tabs) {
+      b.onclick = () => open(b);
+      b.onkeydown = (e) => {
+        if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(e.key)) return;
+        e.preventDefault();
+        const list = tabs.filter((t) => !t.disabled);
+        const i = e.key === "Home" ? 0 : e.key === "End" ? list.length - 1 : (list.indexOf(b) + (e.key === "ArrowRight" ? 1 : -1) + list.length) % list.length;
+        open(list[i]);
+        list[i].focus();
+      };
+    }
+    $("findStart").onclick = () => open($("findTab"));
+    new ResizeObserver(resize).observe(root);
+    open(active);
+    return {
+      design: () => open($("designTab")),
+      sync(has, editing) {
+        $("earthTab").disabled = !has || editing || $("earthwork").hidden;
+        $("sectionsTab").disabled = !has || editing || $("sections").hidden;
+        $("drainTab").disabled = !has || editing;
+        $("findTab").disabled = editing;
+        if (active.disabled || editing && mode === "closed")
+          open($("designTab"));
+      }
+    };
+  }
+
+  // viewer/finder.ts
+  var yards2 = (n) => n.toLocaleString("en-US") + " yd³";
+  function finder(study2, preview, adopt) {
+    let active = false, pin, screen, dragging = false;
+    let terrain2, view;
+    let found, selected = 0, worker2, id = 0;
+    const form = $("searchForm"), marker = $("searchMarker");
+    function sync(t, v) {
+      terrain2 = t;
+      view = v;
+      const hit = active && pin ? sample(t, ...pin) : null;
+      marker.toggleAttribute("hidden", !hit);
+      if (hit) {
+        screen = project(view, hit);
+        marker.style.left = screen[0] + "px";
+        marker.style.top = screen[1] + "px";
+      } else screen = void 0;
+    }
+    function stop() {
+      worker2?.terminate();
+      worker2 = void 0;
+      id++;
+    }
+    function place(point) {
+      pin = point;
+      $("pinHint").textContent = "Grid " + pin[0].toFixed(1) + " E · " + pin[1].toFixed(1) + " S m. Drag the pin or tap to move it.";
+      $("findRun").disabled = false;
+      sync(terrain2, view);
+    }
+    function panel2() {
+      form.hidden = !!worker2 || !!found;
+      $("searchProgress").hidden = !worker2;
+      $("searchResults").hidden = !found;
+      $("frame").classList.toggle("placing", active && !form.hidden);
+      $("panes").scrollTop = 0;
+    }
+    function choose(i) {
+      if (!found) return;
+      selected = i;
+      found.options.forEach((_, j) => set("pick" + j, i === j));
+      preview(found.options[i]);
+    }
+    function present(r, q) {
+      const choices = $("choices");
+      choices.replaceChildren();
+      $("searchCount").textContent = r.passed + " of " + r.tested + " tests matched";
+      $("useChoice").hidden = !r.options.length;
+      if (!r.options.length)
+        choices.textContent = "No match. Move the pin, change the size or relax a limit.";
+      for (const [i, o] of r.options.entries()) {
+        const s = o.stats, button = document.createElement("button");
+        button.id = "pick" + i;
+        const label = document.createElement("b");
+        label.textContent = s.area.toFixed(3) + " ac · " + (!o.design.line ? "Excavation only" : o.design.line.kind === "straight" ? "Straight dam" : "Curved dam");
+        button.append(label);
+        const row = (key, value) => {
+          const line = document.createElement("span"), v = document.createElement("strong");
+          v.textContent = value;
+          line.append(key, v);
+          button.append(line);
+        };
+        row("Full pool", o.result.level + " ft");
+        row("Cut with banks", yards2(s.cut));
+        row("Dam fill", yards2(s.fill));
+        row("Usable cut", yards2(s.available));
+        if (s.need)
+          row(
+            "Borrow balance",
+            (s.available >= s.need ? "+" : "−") + yards2(Math.abs(s.available - s.need))
+          );
+        row("Low-water refuge", s.refuge.toFixed(1) + "%");
+        row("Drainage land", s.land.toFixed(2) + "–" + s.high.toFixed(2) + " ac");
+        row("Disturbed", s.disturbance.toFixed(2) + " ac");
+        if (s.outside) {
+          const warning = document.createElement("em");
+          warning.textContent = s.outside + " m² outside mapped parcels.";
+          button.append(warning);
+        }
+        button.onclick = () => choose(i);
+        choices.append(button);
+      }
+      $("ranking").textContent = "Target " + q.target + " ac · " + $("priority").selectedOptions[0].text + ". We show up to four layouts, preferring work on mapped land and grouping size differences in 15% steps before applying your preference. If both approaches pass, we include one of each. Borrow balance compares " + q.usable + "% of cut with the estimated soil needed for fill. Refuge is connected water at least 8 ft deep after a 2 ft drop. Drainage excludes water. Disturbance includes pool, banks, transition and dam. Verify soils, supply, boundaries and dam safety separately.";
+      $("skipped").replaceChildren(
+        ...r.reasons.map(([why, n]) => {
+          const li = document.createElement("li");
+          li.textContent = n + " × " + why;
+          return li;
+        })
+      );
+      $("reasons").open = !r.options.length;
+      panel2();
+      choose(0);
+    }
+    function fail(message) {
+      stop();
+      panel2();
+      $("pinHint").textContent = message;
+    }
+    form.addEventListener(
+      "invalid",
+      (e) => {
+        if ($("limits").contains(e.target)) $("limits").open = true;
+      },
+      true
+    );
+    form.onsubmit = (e) => {
+      e.preventDefault();
+      if (!active || worker2 || !pin) return;
+      if (!form.reportValidity()) return;
+      const optional = (key) => $(key).value === "" ? void 0 : $(key).valueAsNumber;
+      const search = {
+        pin,
+        target: $("targetArea").valueAsNumber,
+        mode: $("damMode").value,
+        priority: $("priority").value,
+        usable: $("share").valueAsNumber,
+        within: $("within").checked,
+        tolerance: optional("tol"),
+        maxCut: optional("maxCut"),
+        minLand: optional("minLand"),
+        minRefuge: optional("minRefuge")
+      };
+      const { origin, parcels, w, h, routing } = study2;
+      const request = {
+        version: 1,
+        id: ++id,
+        region: { origin, parcels, w, h, routing },
+        search
+      };
+      const url = URL.createObjectURL(
+        new Blob([$("solveWorker").textContent], { type: "text/javascript" })
+      );
+      try {
+        worker2 = new Worker(url);
+        worker2.onmessage = ({ data }) => {
+          if (!active || id !== request.id || data.id !== id || data.version !== 1)
+            return;
+          if (data.progress) {
+            const { done, total } = data.progress;
+            $("progress").max = total;
+            $("progress").value = done;
+            $("progressText").textContent = "Testing layout " + (done + 1) + " of " + total + " at several levels…";
+          } else if (data.found) {
+            stop();
+            found = data.found;
+            present(found, search);
+          } else fail(data.error ?? "Search failed. Try another location.");
+        };
+        worker2.onerror = () => {
+          if (id === request.id)
+            fail("Search worker failed. Try reopening the planner.");
+        };
+        $("progressText").textContent = "Reading the terrain…";
+        $("progress").value = 0;
+        worker2.postMessage(request);
+        panel2();
+      } catch {
+        fail("Search requires browser support for offline workers.");
+      } finally {
+        URL.revokeObjectURL(url);
+      }
+    };
+    $("stopSearch").onclick = () => {
+      stop();
+      panel2();
+    };
+    $("changeSearch").onclick = () => {
+      found = void 0;
+      panel2();
+      preview();
+    };
+    $("useChoice").onclick = () => {
+      const o = found?.options[selected];
+      if (o) adopt(o, $("share").valueAsNumber);
+    };
+    $("centerPin").onclick = () => {
+      const [x, y] = view.camera.center;
+      place([
+        Math.max(0.5, Math.min(x, study2.w - 0.5)),
+        Math.max(0.5, Math.min(y, study2.h - 0.5))
+      ]);
+    };
+    function tap(p) {
+      if (!active || form.hidden) return;
+      const hit = pick(terrain2, view, ...p);
+      if (hit) place([hit.x, hit.y]);
+      else $("pinHint").textContent = "Tap inside the mapped terrain.";
+    }
+    return {
+      get active() {
+        return active;
+      },
+      sync,
+      tap,
+      toggle(on) {
+        active = on;
+        dragging = false;
+        stop();
+        panel2();
+        if (on) preview(found?.options[selected]);
+        else marker.setAttribute("hidden", "");
+      },
+      down(p) {
+        dragging = active && !form.hidden && !!screen && Math.hypot(p[0] - screen[0], p[1] - screen[1] + 13) < 26;
+      },
+      move(p) {
+        if (dragging) tap(p);
+        return dragging;
+      },
+      up() {
+        dragging = false;
+      },
+      reset() {
+        pin = void 0;
+        found = void 0;
+        form.reset();
+        $("findRun").disabled = true;
+        $("pinHint").textContent = "Tap the map at the pond center. Drag the pin to adjust.";
+      }
+    };
   }
 
   // viewer/preview.ts
@@ -4585,6 +5757,98 @@ void main(){
     fishing: false
   });
   var edit = editor(study, finishEdit);
+  var find = finder(study, previewChoice, useChoice);
+  var panel = tray(switchSearch);
+  function snapshot() {
+    return {
+      model,
+      result,
+      design,
+      layer,
+      example,
+      shed: $("shed").checked,
+      camera: { ...camera },
+      settings: tests(),
+      pool: $("pool").checked,
+      section: $("section").checked,
+      slice: $("slice").value,
+      outline: $("outline").checked,
+      level: $("solveLevel").value,
+      message: $("status").textContent ?? "",
+      recalculate: worker.busy || pendingLevel !== void 0
+    };
+  }
+  var saved;
+  function switchSearch(open) {
+    if (open) {
+      saved = snapshot();
+      stopCalculation();
+      closeMenus();
+      inspector.clear();
+      find.toggle(true);
+    } else if (saved) {
+      find.toggle(false);
+      inspector.clear();
+      const prior = saved;
+      saved = void 0;
+      ({ model, result, design, layer, example } = prior);
+      Object.assign(camera, prior.camera);
+      applyTests(prior.settings);
+      $("shed").checked = prior.shed;
+      $("pool").checked = prior.pool;
+      $("section").checked = prior.section;
+      $("outline").checked = prior.outline;
+      $("solveLevel").value = prior.level;
+      if (model) {
+        $("slice").min = String(model.extent.north);
+        $("slice").max = String(model.extent.south);
+        $("slice").value = prior.slice;
+        $("levelRow").hidden = !!model.cut;
+        $("elev").textContent = model.stage.level + " ft";
+      }
+      status(prior.message);
+      if (prior.recalculate) solve();
+      else update();
+    }
+  }
+  function previewChoice(o) {
+    invalidate();
+    design = o?.design ?? blank();
+    layer = "water";
+    $("shed").checked = $("outline").checked = $("section").checked = false;
+    $("banks").checked = true;
+    $("drop").value = "0";
+    if (o) {
+      show(scenario(grid, o.result), o.result);
+      focus();
+      camera.span *= 1.25;
+      draw();
+    } else {
+      if (saved) Object.assign(camera, saved.camera);
+      update();
+    }
+  }
+  function useChoice(o, usable) {
+    if (saved?.design.outline.closed && !confirm(
+      "Replace your current pond with this option? Save your existing design first if you need it."
+    ))
+      return;
+    if (!saved) return;
+    saved = void 0;
+    find.toggle(false);
+    panel.design();
+    design = o.design;
+    example = false;
+    layer = "water";
+    applyTests({ usable, banks: true, drop: 0 });
+    configureRange();
+    show(scenario(grid, o.result), o.result);
+    focus();
+  }
+  $("showDrain").onclick = () => {
+    $("shed").checked = !$("shed").checked;
+    update();
+  };
   var menus = ["examples", "fileMenu", "mapMenu"];
   var closeMenus = () => menus.forEach((id) => $(id).open = false);
   document.addEventListener("click", (e) => {
@@ -4608,6 +5872,7 @@ void main(){
       height: canvas.clientHeight
     };
     inspector.sync(terrain, view);
+    find.sync(terrain, view);
     edit.sync(
       terrain,
       view,
@@ -4651,14 +5916,18 @@ void main(){
   }
   function update() {
     $("hoverHeight").hidden = true;
-    $("examples").inert = $("fileMenu").inert = edit.active;
+    $("examples").inert = $("fileMenu").inert = edit.active || find.active;
     const editing = edit.active, has = design.outline.closed;
     $("frame").classList.toggle("editing", editing);
     $("editing").hidden = $("editTools").hidden = !editing;
-    $("tools").hidden = editing;
+    $("tools").hidden = editing || find.active && !model;
     $("design").hidden = editing || !has && !example;
     $("welcome").hidden = editing || has || example;
-    $("customSettings").hidden = example;
+    $("customSettings").hidden = $("ringRow").hidden = example;
+    $("review").hidden = !model;
+    $("mapSummary").hidden = !model || editing;
+    $("showDrain").textContent = $("shed").checked ? "Hide drainage area" : "Show drainage area";
+    $("showDrain").setAttribute("aria-pressed", String($("shed").checked));
     $("exampleSettings").hidden = !example;
     $("resumeDesign").textContent = has ? "Return to my pond" : "Start my own pond";
     $("results").hidden = !model;
@@ -4687,6 +5956,7 @@ void main(){
       $("runSolve").textContent = worker.busy ? "Cancel calculation" : "Calculate pond";
     }
     if (model) report(grid, model, layer, result);
+    panel.sync(!!model && !find.active, editing);
     paint();
   }
   function focus() {
@@ -4897,6 +6167,8 @@ void main(){
     ))
       return;
     invalidate();
+    panel.design();
+    find.reset();
     design = blank();
     defaults();
     position();
@@ -4945,6 +6217,7 @@ void main(){
   sizes();
   function loadExample() {
     if (edit.active) return;
+    panel.design();
     if (!example) customTests = tests();
     closeMenus();
     invalidate();
@@ -5066,7 +6339,8 @@ void main(){
     drag = local(e);
     moved = false;
     canvas.setPointerCapture(e.pointerId);
-    edit.down(drag, e.pointerType === "touch");
+    if (find.active) find.down(drag);
+    else edit.down(drag, e.pointerType === "touch");
   };
   canvas.onpointerleave = () => {
     $("hoverHeight").hidden = true;
@@ -5100,7 +6374,7 @@ void main(){
     if (!moved && Math.hypot(dx, dy) < 4) return;
     moved = true;
     drag = p;
-    if (edit.move(p)) return;
+    if (find.move(p) || edit.move(p)) return;
     dragView(
       camera,
       grid,
@@ -5113,11 +6387,14 @@ void main(){
   canvas.onpointerup = (e) => {
     if (!drag || !e.isPrimary) return;
     if (edit.active) edit.up(local(e), moved);
+    else if (!moved && find.active && !$("searchForm").hidden) find.tap(local(e));
     else if (!moved) inspector.tap(...local(e));
+    find.up();
     drag = void 0;
   };
   canvas.onlostpointercapture = () => {
     drag = void 0;
+    find.up();
     edit.interrupt();
   };
   $("help").onclick = () => $("helpDialog").showModal();
@@ -5127,6 +6404,7 @@ void main(){
     if (e.key === "Escape") {
       closeMenus();
       inspector.clear();
+      if (find.active) panel.design();
     }
     edit.key(e);
   });
@@ -5193,6 +6471,7 @@ void main(){
       if (edit.active || design.outline.closed && !confirm("Replace your current pond with the saved design?"))
         return;
       invalidate();
+      panel.design();
       design = { outline, line, level, autoLevel, guide };
       defaults();
       if (settings) applyTests(settings);
